@@ -40,7 +40,7 @@ for title, dataset in data.data.items():
                 bbox = [int (fbbox[0]/s), int (fbbox[1]/s), int (fbbox[2]/s), int (fbbox[3]/s)]
                 
                 start = time.time()
-                tracker = DroTrack.DroTrack(frame, bbox)
+                tracker = DroTrack.DroTrack(frame, bbox) #tracker is initialized here
                 end = time.time()
                 extime = (end - start)
                 
