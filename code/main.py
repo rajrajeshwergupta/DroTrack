@@ -32,7 +32,7 @@ class EnhancedLiveFollowMe:
         cv2.destroyWindow("Select Target")
         
         if bbox_raw[2] > 10 and bbox_raw[3] > 10:  # Minimum size validation
-            bbox = [bbox_raw[0], bbox_raw[1], bbox_raw[2], bbox_raw[3]]
+            bbox = [int(bbox_raw[0]), int(bbox_raw[1]), int(bbox_raw[2]), int(bbox_raw[3])]
             self.initial_bbox = bbox.copy()
             
             # Initialize DroTrack
@@ -195,11 +195,11 @@ class EnhancedLiveFollowMe:
 
 # Main execution
 if __name__ == "__main__":
-    config.save = 0  # Enable visualization
-    config.scale = 1  # Use full resolution for accuracy
+    config.save = 0  
+    config.scale = 1 
     
     # Create and run tracker
-    follow_me = EnhancedLiveFollowMe(camera_id=0)
+    follow_me = EnhancedLiveFollowMe(camera_id=2)
     
     if follow_me.select_target():
         follow_me.run_tracking()
