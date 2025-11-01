@@ -24,7 +24,8 @@ class DynamicLiveFollowMe:
         
     def open_camera(self):
         """Robust camera opening"""
-        self.cap  = cv2.VideoCapture(self.camera_id)
+        video_path = "/home/raj/Downloads/3.mp4"
+        self.cap  = cv2.VideoCapture(video_path)
         if self.cap.isOpened():
             ret, _ = self.cap.read()
             if ret:
@@ -44,9 +45,7 @@ class DynamicLiveFollowMe:
         #         self.cap.release()
         return False
     
-    def mouse_callback(self, event, x, y, flags, param):
-        """Handle mouse events for drawing bbox on live feed"""
-        
+    def mouse_callback(self, event, x, y, flags, param):        
         if event == cv2.EVENT_LBUTTONDOWN:
             # Start drawing
             self.drawing = True
@@ -76,7 +75,6 @@ class DynamicLiveFollowMe:
                 self.temp_bbox = None
     
     def initialize_tracker(self, gray_frame, bbox):
-        """Initialize or re-initialize tracker with new bbox"""
         try:
             self.tracker = DroTrack.DroTrack(gray_frame, bbox)
             self.tracking_active = True
@@ -88,7 +86,6 @@ class DynamicLiveFollowMe:
             return False
     
     def draw_bbox(self, frame, bbox, color, thickness=2, label=None):
-        """Draw bounding box with optional label"""
         x, y, w, h = [int(v) for v in bbox]
         cv2.rectangle(frame, (x, y), (x + w, y + h), color, thickness)
         
@@ -97,12 +94,11 @@ class DynamicLiveFollowMe:
                        cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
     
     def run_dynamic_tracking(self):
-        """Main loop with dynamic target selection"""
         if not self.cap or not self.cap.isOpened():
             print("ERROR: Camera not available")
             return
         
-        window_name = 'DroTrack - Draw bbox anytime!'
+        window_name = 'DroTrack'
         cv2.namedWindow(window_name)
         cv2.setMouseCallback(window_name, self.mouse_callback)
         
@@ -137,13 +133,11 @@ class DynamicLiveFollowMe:
             else:
                 display_frame = frame.copy()
             
-            # Check if user has selected a new target
             if self.selection_bbox is not None:
                 print(f"Initializing tracker with new selection...")
                 self.initialize_tracker(gray_frame, self.selection_bbox)
                 self.selection_bbox = None  # Clear selection
             
-            # Track current target
             if self.tracking_active and not paused:
                 try:
                     start_time = time.time()

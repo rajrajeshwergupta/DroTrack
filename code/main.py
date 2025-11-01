@@ -7,7 +7,8 @@ import time
 
 class EnhancedLiveFollowMe:
     def __init__(self, camera_id=0):
-        self.cap = cv2.VideoCapture(camera_id)
+        video_path = "/home/raj/Downloads/1.mp4"
+        self.cap = cv2.VideoCapture(video_path)
         self.tracker = None
         self.tracking_active = False
         self.initial_bbox = None
