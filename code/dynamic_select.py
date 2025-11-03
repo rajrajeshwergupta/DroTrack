@@ -25,7 +25,9 @@ class DynamicLiveFollowMe:
     def open_camera(self):
         """Robust camera opening"""
         video_path = "/home/raj/Downloads/3.mp4"
-        self.cap  = cv2.VideoCapture(video_path)
+        self.cap  = cv2.VideoCapture('rtspsrc location=rtsp://localhost:8554/camera latency=50 ! decodebin ! videoconvert ! appsink',
+            cv2.CAP_GSTREAMER
+        )
         if self.cap.isOpened():
             ret, _ = self.cap.read()
             if ret:
